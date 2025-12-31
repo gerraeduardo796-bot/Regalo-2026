@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>새해 복 많이 받으세요 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23ffe5f0;stop-opacity:1" /><stop offset="30%" style="stop-color:%23e8d5f2;stop-opacity:1" /><stop offset="60%" style="stop-color:%23c8d9f5;stop-opacity:1" /><stop offset="100%" style="stop-color:%23ffd6e8;stop-opacity:1" /></linearGradient></defs><rect width="1024" height="1024" fill="url(%23grad1)"/></svg>') center/cover;
+            z-index: -1;
+        }
+
+        .main-image {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .main-image img:active {
+            transform: scale(0.98);
+        }
+
+        .notes-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .note {
+            background: linear-gradient(135deg, #ffffff 0%, #fffbf0 100%);
+            padding: 18px 22px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.15);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .note:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.25);
+        }
+
+        .note-title {
+            font-size: 16px;
+            color: #ff6b9d;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-content {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .note.expanded .note-content {
+            max-height: 500px;
+            margin-top: 10px;
+        }
+
+        .note-icon {
+            font-size: 20px;
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: sparkleFloat 1.5s ease-out forwards;
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .design-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 30px;
+            animation: designFloat 2s ease-out forwards;
+        }
+
+        @keyframes designFloat {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .petal {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle at 30% 30%, #ffb3d9, #ff8fb3);
+            border-radius: 50% 0 50% 0;
+            opacity: 0.8;
+            animation: petalFall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .star {
+            position: fixed;
+            color: #ffd700;
+            font-size: 18px;
+            animation: starTwinkle 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        .click-hint {
+            text-align: center;
+            color: #ff6b9d;
+            font-size: 14px;
+            padding: 10px;
+            margin-top: 10px;
+            font-weight: 600;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    
+    <div class="main-image">
+        <img src="https://i.ibb.co/9ZTfYgW/image.jpg" alt="새해 복 많이 받으세요" id="mainImage">
+        <div class="click-hint">이미지를 클릭하세요! 🌸</div>
+    </div>
+
+    <div class="notes-container">
+        <div class="note" onclick="toggleNote(this)">
+            <div class="note-title"><span class="note-icon">🎨</span> 새해 복 많이 받으세요!</div>
+            <div class="note-content">
+                2026년에는 당신의 모든 디자인 프로젝트가 성공하길 바랍니다. 당신의 창의력은 정말 특별하고, 세상을 더 아름답게 만들어요. 이번 해에는 더 많은 사람들이 당신의 재능을 알아보고 인정받을 거예요!
+            </div>
+        </div>
+
+        <div class="note" onclick="toggleNote(this)">
+            <div class="note-title"><span class="note-icon">✨</span> 꿈을 향한 시작차요!</div>
+            <div class="note-content">
+                디자이너로서 당신이 꿈꾸는 모든 것이 현실이 되기를 바랍니다. 큰 프로젝트든 작은 작품이든, 당신의 손을 거치면 모든 것이 예술이 됩니다. 2026년은 당신의 꿈을 실현하는 완벽한 시작점이 될 거예요!
+            </div>
+        </div>
+
+        <div class="note" onclick="toggleNote(this)">
+            <div class="note-title"><span class="note-icon">💫</span> 빛나는 한 해 되세요!</div>
+            <div class="note-content">
+                당신의 디자인은 언제나 빛이 나요. 색상, 형태, 구도... 모든 것에서 당신의 섬세한 감각이 느껴집니다. 2026년에는 더욱 빛나는 작품들로 많은 사람들에게 영감을 주는 한 해가 되길 바랍니다!
+            </div>
+        </div>
+
+        <div class="note" onclick="toggleNote(this)">
+            <div class="note-title"><span class="note-icon">🎯</span> 끝없는 행복 가득하길!</div>
+            <div class="note-content">
+                디자인하는 순간순간이 당신에게 기쁨과 행복을 가져다주기를 바랍니다. 창작의 고통도 있겠지만, 완성했을 때의 그 뿌듯함과 만족감이 당신을 더욱 성장시킬 거예요. 행복한 디자이너로서 멋진 한 해 보내세요!
+            </div>
+        </div>
+
+        <div class="note" onclick="toggleNote(this)">
+            <div class="note-title"><span class="note-icon">🌟</span> 모든 소원 이루길!</div>
+            <div class="note-content">
+                당신이 디자인 분야에서 바라는 모든 것들이 이루어지길 진심으로 바랍니다. 새로운 스킬 습득, 멋진 포트폴리오 완성, 꿈의 프로젝트 수주... 무엇이든 당신은 충분히 해낼 수 있어요. 2026년에는 모든 소원이 현실이 되길!
+            </div>
+        </div>
+
+        <div class="note" onclick="toggleNote(this)">
+            <div class="note-title"><span class="note-icon">🎨</span> 풍요로운 한 해!</div>
+            <div class="note-content">
+                창의적 영감이 넘치고, 멋진 기회들이 가득한 풍요로운 한 해가 되길 바랍니다. 당신의 디자인 여정이 성공과 성취로 가득하고, 경제적으로도 정신적으로도 풍요로운 2026년이 되기를 응원합니다!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const img = document.getElementById('mainImage');
+        
+        // Crear pétalos
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 4 + 5) + 's';
+                petal.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(petal);
+            }, i * 100);
+        }
+
+        // Crear estrellas
+        for (let i = 0; i < 20; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.textContent = '✨';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(star);
+        }
+
+        // Efecto al tocar la imagen
+        img.addEventListener('click', function(e) {
+            const rect = img.getBoundingClientRect();
+            const x = e.clientX;
+            const y = e.clientY;
+
+            // Partículas de diseño
+            const designElements = ['🎨', '✏️', '🖌️', '📐', '🎭', '💡', '⭐', '✨'];
+            
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'design-particle';
+                    particle.textContent = designElements[Math.floor(Math.random() * designElements.length)];
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    
+                    const angle = (Math.PI * 2 * i) / 12;
+                    const distance = 100 + Math.random() * 50;
+                    particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                    particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                    
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 2000);
+                }, i * 50);
+            }
+
+            // Efecto de resplandor
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.textContent = '✨';
+                    sparkle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    sparkle.style.left = (x + (Math.random() - 0.5) * 100) + 'px';
+                    sparkle.style.top = (y + (Math.random() - 0.5) * 100) + 'px';
+                    
+                    sparkle.style.setProperty('--tx', (Math.random() - 0.5) * 100 + 'px');
+                    sparkle.style.setProperty('--ty', (Math.random() - 0.5) * 100 + 'px');
+                    
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1500);
+                }, i * 30);
+            }
+        });
+
+        function toggleNote(element) {
+            const wasExpanded = element.classList.contains('expanded');
+            
+            // Cerrar todas las notas
+            document.querySelectorAll('.note').forEach(note => {
+                note.classList.remove('expanded');
+            });
+            
+            // Abrir la nota clickeada si no estaba abierta
+            if (!wasExpanded) {
+                element.classList.add('expanded');
+            }
+        }
+
+        // Crear pétalos continuamente
+        setInterval(() => {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 4 + 5) + 's';
+            document.body.appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 10000);
+        }, 500);
+    </script>
+</body>
+</html>
